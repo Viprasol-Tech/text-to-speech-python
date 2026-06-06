@@ -1,0 +1,23 @@
+# Secrets
+.env
+*.pem
+*.key
+secrets/
+
+# Audio artifacts
+*.wav
+
+# Python caches & build
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "viprasol-tts"
+version = "0.1.0"
+description = "Python text-to-speech wrapper with a unified API over pyttsx3/ElevenLabs and an offline engine. — by Viprasol Tech."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Viprasol Tech Private Limited", email = "support@viprasol.com" }]
+keywords = [
+    "text-to-speech",
+    "tts",
+    "speech-synthesis",
+    "audio",
+    "elevenlabs",
+    "pyttsx3",
+    "voice",
+    "nlp",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pyttsx3 = ["pyttsx3>=2.90"]
+elevenlabs = ["elevenlabs>=1.0"]
+all = ["pyttsx3>=2.90", "elevenlabs>=1.0"]
+dev = ["ruff>=0.6", "mypy>=1.10", "pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://viprasol.com"
+Repository = "https://github.com/Viprasol-Tech/text-to-speech-python"
+Issues = "https://github.com/Viprasol-Tech/text-to-speech-python/issues"
+
+[project.scripts]
+viprasol-tts = "viprasol_tts.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/viprasol_tts"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = ["pyttsx3.*", "elevenlabs.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
