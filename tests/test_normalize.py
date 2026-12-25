@@ -39,5 +39,14 @@ def test_expand_numbers_in_text() -> None:
     assert normalize_text("I have 3 cats") == "I have three cats"
 
 
+def test_expands_number_at_end_of_sentence() -> None:
+    assert normalize_text("I have 3. You have 12.") == "I have three. You have twelve."
+
+
+@pytest.mark.parametrize("text", ["Pi is 3.14.", "Use v1.2.3.", "Ping 192.168.1.1."])
+def test_leaves_dotted_numbers_alone(text: str) -> None:
+    assert normalize_text(text) == text
+
+
 def test_disable_number_expansion() -> None:
     assert normalize_text("buy 5 apples", expand_numbers=False) == "buy 5 apples"

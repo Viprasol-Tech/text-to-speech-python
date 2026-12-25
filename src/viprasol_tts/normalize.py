@@ -14,7 +14,7 @@ import re
 
 _TAG_RE = re.compile(r"</?[a-zA-Z][^>]*>")
 _WS_RE = re.compile(r"\s+")
-_INT_RE = re.compile(r"(?<![\w.])\d{1,9}(?![\w.])")
+_INT_RE = re.compile(r"(?<![\w.])\d{1,9}(?!\w|\.\d)")
 
 _ABBREVIATIONS: dict[str, str] = {
     "dr.": "doctor",
